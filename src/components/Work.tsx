@@ -18,6 +18,8 @@ const workItems = workVideos.map((videoItem) => ({
   video: videoItem.url,
 }));
 
+const totalWorkItems = workItems.length;
+
 const Work = () => {
   const sectionRef = useRef<HTMLDivElement | null>(null);
 
@@ -29,42 +31,43 @@ const Work = () => {
     const track = section.querySelector(".work-flex") as HTMLElement | null;
     if (!container || !track) return;
 
-    const getTranslateX = () => {
+    const getMetrics = () => {
       const boxes = track.querySelectorAll(".work-box");
-      if (!boxes.length) return 0;
+      if (!boxes.length) return { translateX: 0, endDistance: 0 };
 
-      const lastBox = boxes[boxes.length - 1] as HTMLElement;
-      const trackStyles = window.getComputedStyle(track);
-      const paddingRight = parseFloat(trackStyles.paddingRight) || 0;
-      const endBuffer = 220;
+      const firstBox = boxes[0] as HTMLElement;
+      const translateX = Math.max(track.scrollWidth - container.clientWidth, 0);
+      const perCardScroll = Math.max(
+        Math.round(firstBox.getBoundingClientRect().width * 0.9),
+        260
+      );
+      const minByCardCount = perCardScroll * Math.max(boxes.length - 1, 0);
+      const endDistance = Math.max(translateX + 40, minByCardCount);
 
-      const distance =
-        lastBox.offsetLeft + lastBox.offsetWidth + paddingRight - container.clientWidth;
-      return Math.max(distance + endBuffer, 0);
+      return { translateX, endDistance };
     };
 
-    const timeline = gsap.timeline({
+    const tween = gsap.to(track, {
+      x: () => -getMetrics().translateX,
+      ease: "none",
       scrollTrigger: {
         trigger: section,
         start: "top top",
-        end: () => `+=${getTranslateX()}`,
+        end: () => `+=${getMetrics().endDistance}`,
         scrub: true,
         pin: true,
         pinSpacing: true,
         invalidateOnRefresh: true,
+        anticipatePin: 1,
+        fastScrollEnd: true,
         id: "work",
       },
-    });
-
-    timeline.to(track, {
-      x: () => -getTranslateX(),
-      ease: "none",
     });
 
     ScrollTrigger.refresh();
 
     return () => {
-      timeline.kill();
+      tween.kill();
       ScrollTrigger.getById("work")?.kill();
     };
   }, []);
@@ -72,7 +75,7 @@ const Work = () => {
     <div className="work-section" id="work" ref={sectionRef}>
       <div className="work-container section-container">
         <h2>
-          My <span>Work</span>
+          My <span>Work</span> <small>({totalWorkItems})</small>
         </h2>
         <div className="work-flex">
           {(workItems.length ? workItems : [...Array(6)].map(() => null)).map(

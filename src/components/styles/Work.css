@@ -6,6 +6,11 @@
 .work-section h2 > span {
   color: var(--accentColor);
 }
+.work-section h2 > small {
+  font-size: 26px;
+  opacity: 0.7;
+  font-weight: 400;
+}
 .work-section {
   transition: 0s;
   height: 100vh;
@@ -27,7 +32,7 @@
   display: flex;
   height: 100%;
   margin-left: 0;
-  padding-right: 180px;
+  padding-right: 50px;
   position: relative;
 }
 .work-box {
@@ -241,7 +246,7 @@
   }
   .work-flex {
     margin-left: 0;
-    padding-right: 120px;
+    padding-right: 40px;
   }
   .work-section h2 {
     font-size: 50px;
@@ -254,7 +259,7 @@
   }
   .work-flex {
     margin-left: 0;
-    padding-right: 90px;
+    padding-right: 30px;
   }
 }
 

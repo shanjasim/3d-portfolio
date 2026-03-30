@@ -11,18 +11,57 @@ import {
   RapierRigidBody,
 } from "@react-three/rapier";
 
-const textureLoader = new THREE.TextureLoader();
-const imageUrls = [
-  "/images/react2.webp",
-  "/images/next2.webp",
-  "/images/node2.webp",
-  "/images/express.webp",
-  "/images/mongo.webp",
-  "/images/mysql.webp",
-  "/images/typescript.webp",
-  "/images/javascript.webp",
+type ToolTexture = {
+  name: string;
+  short: string;
+  color: string;
+};
+
+const toolTextures: ToolTexture[] = [
+  { name: "Premiere Pro", short: "Pr", color: "#7d4cff" },
+  { name: "After Effects", short: "Ae", color: "#9b69ff" },
+  { name: "DaVinci Resolve", short: "DR", color: "#16b6d6" },
+  { name: "Final Cut Pro", short: "FCP", color: "#7a7dff" },
+  { name: "n8n", short: "n8n", color: "#ff6d5a" },
+  { name: "Make", short: "Make", color: "#6c5ce7" },
+  { name: "Zapier", short: "Zap", color: "#ff8f3f" },
+  { name: "Claude", short: "Cl", color: "#e68e45" },
+  { name: "ChatGPT", short: "GPT", color: "#2dd4a7" },
+  { name: "Gemini", short: "Gem", color: "#6ab2ff" },
+  { name: "Comet", short: "Com", color: "#7fd9ff" },
+  { name: "Perplexity", short: "Per", color: "#7ef0c3" },
 ];
-const textures = imageUrls.map((url) => textureLoader.load(url));
+
+function createToolTexture(config: ToolTexture) {
+  const canvas = document.createElement("canvas");
+  canvas.width = 1024;
+  canvas.height = 1024;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) {
+    return new THREE.CanvasTexture(canvas);
+  }
+
+  ctx.fillStyle = "#f8f8ff";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  ctx.strokeStyle = `${config.color}55`;
+  ctx.lineWidth = 16;
+  ctx.strokeRect(30, 30, canvas.width - 60, canvas.height - 60);
+
+  ctx.fillStyle = config.color;
+  ctx.font = "bold 190px Geist, sans-serif";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText(config.short, canvas.width / 2, canvas.height / 2 - 70);
+
+  ctx.fillStyle = "#2a2a2a";
+  ctx.font = "700 70px Geist, sans-serif";
+  ctx.fillText(config.name, canvas.width / 2, canvas.height / 2 + 120);
+
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.needsUpdate = true;
+  return texture;
+}
 
 const sphereGeometry = new THREE.SphereGeometry(1, 28, 28);
 
@@ -152,6 +191,7 @@ const TechStack = () => {
     };
   }, []);
   const materials = useMemo(() => {
+    const textures = toolTextures.map((tool) => createToolTexture(tool));
     return textures.map(
       (texture) =>
         new THREE.MeshPhysicalMaterial({

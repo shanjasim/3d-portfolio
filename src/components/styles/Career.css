@@ -34,44 +34,55 @@
   display: flex;
   flex-direction: column;
   margin: 0px auto;
+  width: min(1400px, 100%);
 }
 .career-info-box {
   display: flex;
   justify-content: space-between;
-  margin-bottom: 50px;
+  align-items: flex-start;
+  gap: 48px;
+  margin-bottom: 64px;
 }
 .career-info-box p {
-  width: 40%;
-  font-size: 18px;
+  width: 44%;
+  font-size: clamp(16px, 1.15vw, 22px);
+  line-height: 1.45;
   font-weight: 300;
+  color: #d0cfda;
   margin: 0;
 }
 .career-info-in {
-  display: flex;
-  width: 40%;
+  display: grid;
+  grid-template-columns: minmax(250px, 1fr) minmax(140px, 180px);
+  width: 44%;
   justify-content: space-between;
-  gap: 50px;
+  gap: 28px;
+  align-items: start;
 }
 .career-info h3 {
-  font-size: 48px;
+  font-size: clamp(52px, 4.1vw, 82px);
   margin: 0;
   font-weight: 500;
-  line-height: 45px;
+  line-height: 0.95;
+  text-align: right;
+  letter-spacing: 0.4px;
 }
 
 .career-info h4 {
-  font-size: 33px;
-  line-height: 30px;
+  font-size: clamp(32px, 2.4vw, 44px);
+  line-height: 1.03;
   letter-spacing: 0.8px;
   font-weight: 500;
   margin: 0;
+  text-wrap: balance;
 }
 .career-info h5 {
   font-weight: 400;
   letter-spacing: 0.7px;
-  font-size: 20px;
+  font-size: clamp(20px, 1.35vw, 28px);
   text-transform: capitalize;
-  margin: 10px 0px;
+  line-height: 1.35;
+  margin: 14px 0px 0px;
   color: var(--accentColor);
 }
 .career-timeline {
@@ -135,27 +146,9 @@
     font-size: 50px;
     line-height: 50px;
   }
-  .career-info h4 {
-    font-size: 22px;
-    line-height: 24px;
-    width: 180px;
-  }
-  .career-info h5 {
-    font-size: 17px;
-  }
-  .career-info h3 {
-    font-size: 40px;
-  }
+  .career-info-in,
   .career-info-box p {
-    font-size: 14px;
-  }
-  .career-info-in {
-    width: 45%;
-    gap: 20px;
-  }
-
-  .career-info-box p {
-    width: 45%;
+    width: 46%;
   }
 }
 @media only screen and (max-width: 1025px) {
@@ -169,7 +162,7 @@
 @media only screen and (max-width: 900px) {
   .career-info-box {
     flex-direction: column;
-    gap: 10px;
+    gap: 18px;
     margin-bottom: 70px;
   }
   .career-info-in,
@@ -177,6 +170,13 @@
     width: 100%;
     padding-left: 10%;
     box-sizing: border-box;
+  }
+  .career-info-in {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .career-info h3 {
+    text-align: left;
   }
   .career-timeline {
     left: 0%;

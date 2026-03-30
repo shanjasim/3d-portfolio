@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, type MouseEvent } from "react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import HoverLinks from "./HoverLinks";
 import { gsap } from "gsap";
@@ -9,6 +9,21 @@ gsap.registerPlugin(ScrollSmoother, ScrollTrigger);
 export let smoother: ScrollSmoother;
 
 const Navbar = () => {
+  const handleNavClick = (
+    e: MouseEvent<HTMLAnchorElement>,
+    section: string
+  ) => {
+    if (window.innerWidth <= 1024) return;
+
+    e.preventDefault();
+    if (smoother) {
+      smoother.paused(false);
+      smoother.scrollTo(section, true, "top top");
+      return;
+    }
+    document.querySelector(section)?.scrollIntoView({ behavior: "smooth" });
+  };
+
   useEffect(() => {
     smoother = ScrollSmoother.create({
       wrapper: "#smooth-wrapper",
@@ -23,18 +38,6 @@ const Navbar = () => {
     smoother.scrollTop(0);
     smoother.paused(true);
 
-    let links = document.querySelectorAll(".header ul a");
-    links.forEach((elem) => {
-      let element = elem as HTMLAnchorElement;
-      element.addEventListener("click", (e) => {
-        if (window.innerWidth > 1024) {
-          e.preventDefault();
-          let elem = e.currentTarget as HTMLAnchorElement;
-          let section = elem.getAttribute("data-href");
-          smoother.scrollTo(section, true, "top top");
-        }
-      });
-    });
     window.addEventListener("resize", () => {
       ScrollSmoother.refresh(true);
     });
@@ -46,25 +49,37 @@ const Navbar = () => {
           Logo
         </a>
         <a
-          href="mailto:example@mail.com"
+          href="mailto:shanjasim11@gmail.com"
           className="navbar-connect"
           data-cursor="disable"
         >
-          example@mail.com
+          shanjasim11@gmail.com
         </a>
         <ul>
           <li>
-            <a data-href="#about" href="#about">
+            <a
+              data-href="#about"
+              href="#about"
+              onClick={(e) => handleNavClick(e, "#about")}
+            >
               <HoverLinks text="ABOUT" />
             </a>
           </li>
           <li>
-            <a data-href="#work" href="#work">
+            <a
+              data-href="#work"
+              href="#work"
+              onClick={(e) => handleNavClick(e, "#work")}
+            >
               <HoverLinks text="WORK" />
             </a>
           </li>
           <li>
-            <a data-href="#contact" href="#contact">
+            <a
+              data-href="#contact"
+              href="#contact"
+              onClick={(e) => handleNavClick(e, "#contact")}
+            >
               <HoverLinks text="CONTACT" />
             </a>
           </li>
