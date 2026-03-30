@@ -16,18 +16,38 @@
   max-width: calc(100% - 15px);
 }
 .about-me h3 {
-  font-size: 25px;
-  text-transform: uppercase;
-  letter-spacing: 7px;
-  font-weight: 400;
-  color: var(--accentColor);
+  font-size: 50px;
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 700;
+  color: #eaeaea;
+  margin: 0;
+}
+
+.about-me h3::after {
+  content: "";
+  display: block;
+  width: 42px;
+  height: 6px;
+  border-radius: 999px;
+  margin-top: 14px;
+  background-color: #f1c15b;
 }
 
 .about-me p {
-  font-size: 33px;
-  font-weight: 600;
-  line-height: 36px;
-  letter-spacing: 1px;
+  font-size: 42px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0;
+  color: #f0f0f0;
+  max-width: 1000px;
+  margin: 18px 0 0;
+}
+
+.about-me .para-secondary {
+  font-size: 30px;
+  color: #bdbdbd;
+  margin-top: 12px;
 }
 
 @media only screen and (min-width: 600px) {
@@ -59,13 +79,19 @@
     width: 50%;
   }
   .about-me p {
-    font-size: 1.9vw;
-    line-height: 2.3vw;
+    font-size: 2.1vw;
+    line-height: 1.45;
+  }
+  .about-me .para-secondary {
+    font-size: 1.45vw;
+    line-height: 1.45;
   }
 }
 @media only screen and (min-width: 1950px) {
   .about-me p {
-    font-size: 2.5rem;
-    line-height: 2.7rem;
+    font-size: 2.65rem;
+  }
+  .about-me .para-secondary {
+    font-size: 2rem;
   }
 }

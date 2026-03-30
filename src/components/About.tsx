@@ -6,9 +6,13 @@ const About = () => {
       <div className="about-me">
         <h3 className="title">About Me</h3>
         <p className="para">
-          Lorem ipsum dolor sit amet consectetur adipisicing elit. Hic quis
-          dolores numquam iusto Ratione earum ducimus autem id iure pariatur
-          dolorum quae maiores.
+          I am a video editor and AI solutions developer from Kerala, focused on
+          creating clean, engaging content and practical automation systems that
+          help brands communicate better and work faster.
+        </p>
+        <p className="para-secondary">
+          My portfolio below includes short-form edits, YouTube work, and AI
+          automation projects built for real business use.
         </p>
       </div>
     </div>

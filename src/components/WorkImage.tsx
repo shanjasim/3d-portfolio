@@ -1,5 +1,13 @@
-import { useState } from "react";
-import { MdArrowOutward } from "react-icons/md";
+import { useMemo, useRef, useState } from "react";
+import {
+  MdArrowOutward,
+  MdDownload,
+  MdFullscreen,
+  MdPause,
+  MdPlayArrow,
+  MdVolumeOff,
+  MdVolumeUp,
+} from "react-icons/md";
 
 interface Props {
   image: string;
@@ -9,36 +17,105 @@ interface Props {
 }
 
 const WorkImage = (props: Props) => {
-  const [isVideo, setIsVideo] = useState(false);
-  const [video, setVideo] = useState("");
-  const handleMouseEnter = async () => {
-    if (props.video) {
-      setIsVideo(true);
-      const response = await fetch(`src/assets/${props.video}`);
-      const blob = await response.blob();
-      const blobUrl = URL.createObjectURL(blob);
-      setVideo(blobUrl);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [isMuted, setIsMuted] = useState(true);
+
+  const downloadName = useMemo(() => {
+    if (!props.video) return "portfolio-video.mp4";
+    const sourceName = props.video.split("/").pop() || "portfolio-video.mp4";
+    return sourceName.includes(".") ? sourceName : `${sourceName}.mp4`;
+  }, [props.video]);
+
+  const togglePlay = async () => {
+    if (!videoRef.current) return;
+    if (videoRef.current.paused) {
+      await videoRef.current.play();
+      setIsPlaying(true);
+      return;
+    }
+    videoRef.current.pause();
+    setIsPlaying(false);
+  };
+
+  const toggleMute = () => {
+    if (!videoRef.current) return;
+    const nextMuted = !videoRef.current.muted;
+    videoRef.current.muted = nextMuted;
+    setIsMuted(nextMuted);
+  };
+
+  const handleFullscreen = async () => {
+    if (!videoRef.current) return;
+    if (document.fullscreenElement) {
+      await document.exitFullscreen();
+      return;
+    }
+    await videoRef.current.requestFullscreen();
+  };
+
+  const handleMouseEnter = () => {
+    if (props.video && videoRef.current) {
+      void videoRef.current.play();
+      setIsPlaying(true);
+    }
+  };
+
+  const handleMouseLeave = () => {
+    if (props.video && videoRef.current) {
+      videoRef.current.pause();
+      videoRef.current.currentTime = 0;
+      setIsPlaying(false);
     }
   };
 
   return (
     <div className="work-image">
-      <a
+      <div
         className="work-image-in"
-        href={props.link}
         onMouseEnter={handleMouseEnter}
-        onMouseLeave={() => setIsVideo(false)}
-        target="_blank"
+        onMouseLeave={handleMouseLeave}
         data-cursor={"disable"}
       >
         {props.link && (
-          <div className="work-link">
+          <a
+            className="work-link"
+            href={props.link}
+            target="_blank"
+            rel="noreferrer"
+          >
             <MdArrowOutward />
-          </div>
+          </a>
         )}
-        <img src={props.image} alt={props.alt} />
-        {isVideo && <video src={video} autoPlay muted playsInline loop></video>}
-      </a>
+        {props.video ? (
+          <>
+            <video
+              ref={videoRef}
+              src={props.video}
+              muted
+              playsInline
+              loop
+              preload="metadata"
+            ></video>
+            <div className="work-controls">
+              <button type="button" onClick={togglePlay} aria-label="Play or pause">
+                {isPlaying ? <MdPause /> : <MdPlayArrow />}
+              </button>
+              <button type="button" onClick={toggleMute} aria-label="Mute or unmute">
+                {isMuted ? <MdVolumeOff /> : <MdVolumeUp />}
+              </button>
+              <button type="button" onClick={handleFullscreen} aria-label="Fullscreen">
+                <MdFullscreen />
+              </button>
+              <a href={props.video} download={downloadName} aria-label="Download video">
+                <MdDownload />
+              </a>
+            </div>
+          </>
+        ) : (
+          <img src={props.image} alt={props.alt} />
+        )}
+      </div>
     </div>
   );
 };
